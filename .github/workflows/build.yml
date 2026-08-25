@@ -2,14 +2,14 @@ name: Build Android APK - Dr. Malek App
 
 on:
   push:
-    branches: [ "main", "master" ]
-  pull_request:
-    branches: [ "main", "master" ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build & Package Android APK
+    name: Build Release Debug APK
     runs-on: ubuntu-latest
 
     steps:
@@ -21,30 +21,16 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Check Workspace Files
-        run: |
-          echo "Dr. Malek Al-Romaimah App CI/CD Workflow initialized."
-          echo "Ready for APK packaging and distribution."
+          cache: gradle
 
       - name: Grant Execute Permission for Gradlew
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-            ./gradlew assembleDebug --stacktrace
-          else
-            echo "Standard node build for web & mobile wrapper"
-            npm ci || npm install
-            npm run build
-          fi
+        run: chmod +x gradlew
 
-      - name: Upload Artifact
+      - name: Build APK with Gradle
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Dr_Malek_App_Artifacts
-          path: |
-            dist/
-            *.md
+          name: Dr_Malek_App_APK
+          path: app/build/outputs/apk/debug/app-debug.apk
