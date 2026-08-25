@@ -1,9 +1,10 @@
 import React from 'react';
-import { Smartphone, Sparkles, SlidersHorizontal, History } from 'lucide-react';
+import { Smartphone, Sparkles, SlidersHorizontal, History, LayoutGrid } from 'lucide-react';
 
 interface HeaderProps {
   onToggleSettings?: () => void;
   onToggleHistory?: () => void;
+  onToggleDrMalekHub?: () => void;
   hasHistory?: boolean;
   historyCount?: number;
   showHistory?: boolean;
@@ -11,6 +12,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   onToggleHistory,
+  onToggleDrMalekHub,
   historyCount = 0,
   showHistory = false,
 }) => {
@@ -24,19 +26,31 @@ export const Header: React.FC<HeaderProps> = ({
           <div>
             <div className="flex items-center gap-1.5">
               <h1 className="text-base font-semibold tracking-tight text-zinc-100">
-                AuraWall
+                AuraWall Studio
               </h1>
               <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-purple-950/80 text-purple-300 border border-purple-800/50">
                 AI 9:16
               </span>
             </div>
             <p className="text-[11px] text-zinc-400 font-normal">
-              4x Mobile Wallpaper Studio
+              د. مالك الرميمة • Mobile Wallpaper & 7-Hub App
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
+          {onToggleDrMalekHub && (
+            <button
+              id="dr-malek-hub-btn"
+              onClick={onToggleDrMalekHub}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500 border border-blue-400/40 shadow-sm transition-all active:scale-95"
+              title="عرض واجهة التطبيق 3D (الأقسام السبعة)"
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>واجهة د. مالك</span>
+            </button>
+          )}
+
           {onToggleHistory && (
             <button
               id="history-toggle-btn"
@@ -62,3 +76,4 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
+

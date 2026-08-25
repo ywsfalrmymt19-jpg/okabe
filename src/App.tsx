@@ -4,6 +4,7 @@ import { VibeInput } from './components/VibeInput';
 import { WallpaperGrid } from './components/WallpaperGrid';
 import { FullScreenModal } from './components/FullScreenModal';
 import { HistoryDrawer } from './components/HistoryDrawer';
+import { DrMalekHubModal } from './components/DrMalekHubModal';
 import { AspectRatioType, ImageSizeType, ModelQualityType, WallpaperItem } from './types';
 import { INITIAL_FEATURED_WALLPAPERS } from './data/presets';
 import { Sparkles, Info } from 'lucide-react';
@@ -30,6 +31,7 @@ export default function App() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [selectedWallpaperIndex, setSelectedWallpaperIndex] = useState<number | null>(null);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
+  const [showDrMalekHub, setShowDrMalekHub] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -161,6 +163,7 @@ export default function App() {
       {/* Main Header */}
       <Header
         onToggleHistory={() => setShowHistoryDrawer(true)}
+        onToggleDrMalekHub={() => setShowDrMalekHub(true)}
         historyCount={history.length}
         showHistory={showHistoryDrawer}
       />
@@ -227,6 +230,12 @@ export default function App() {
         onRemixWallpaper={handleRemix}
         onDownloadWallpaper={handleDownload}
         onClearHistory={handleClearHistory}
+      />
+
+      {/* Dr. Malek 3D 7-Section Hub Modal */}
+      <DrMalekHubModal
+        isOpen={showDrMalekHub}
+        onClose={() => setShowDrMalekHub(false)}
       />
     </div>
   );
